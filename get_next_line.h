@@ -15,8 +15,15 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# define BUFFER_SIZE 5
 
-char *get_next_line(int fd);
+typedef struct s_list
+{
+	struct s_list	*next;
+	char			*content;
+}					t_list;
+
+char				*get_next_line(int fd);
+t_list				*ft_new_node(char *buffer, ssize_t len);
 
 #endif
-
